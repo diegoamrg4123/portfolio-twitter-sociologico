@@ -1,0 +1,2134 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfólio de Teoria Sociológica 2</title>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-translucent: rgba(255, 255, 255, 0.86);
+      --bg-subtle: #eff3f4;
+      --bg-hover: rgba(15, 20, 25, 0.08);
+      --post-hover: rgba(0, 0, 0, 0.02);
+      --border: #eff3f4;
+      --border-strong: #cfd9de;
+      --text: #0f1419;
+      --text-secondary: #536471;
+      --text-muted: #536471;
+      --accent: #0085ff;
+      --accent-hover: #0070d6;
+      --accent-soft: rgba(0, 133, 255, 0.1);
+      --btn-solid-bg: #0f1419;
+      --btn-solid-hover: #272c30;
+      --btn-solid-text: #ffffff;
+      --like-color: #f91880;
+      --like-soft: rgba(249, 24, 128, 0.1);
+      --banner-bg: #1e2936;
+      --avatar-bg: #0f1419;
+      --shadow: 0 12px 32px rgba(15, 20, 25, 0.14);
+    }
+
+    [data-theme="dark"] {
+      --bg: #161e27;
+      --bg-translucent: rgba(22, 30, 39, 0.86);
+      --bg-subtle: #1e2936;
+      --bg-hover: rgba(255, 255, 255, 0.07);
+      --post-hover: rgba(255, 255, 255, 0.02);
+      --border: #2e4052;
+      --border-strong: #3e5266;
+      --text: #f1f3f5;
+      --text-secondary: #b6c2cf;
+      --text-muted: #8c9eb2;
+      --accent: #208bfe;
+      --accent-hover: #4aa1ff;
+      --accent-soft: rgba(32, 139, 254, 0.14);
+      --btn-solid-bg: #eff3f4;
+      --btn-solid-hover: #d7dbdc;
+      --btn-solid-text: #0f1419;
+      --like-color: #f91880;
+      --like-soft: rgba(249, 24, 128, 0.14);
+      --banner-bg: #0f1720;
+      --avatar-bg: #263545;
+      --shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input {
+      font: inherit;
+      color: inherit;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    /* Grade 3 colunas fiel ao X / Bluesky */
+    .app-shell {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 240px minmax(0, 600px) 320px;
+      justify-content: center;
+      min-height: 100vh;
+    }
+
+    /* Sidebar esquerda */
+    .sidebar-left {
+      position: sticky;
+      top: 0;
+      align-self: start;
+      padding: 16px 20px 16px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      height: 100vh;
+    }
+
+    .brand-mark-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 999px;
+      border: 0;
+      background: transparent;
+      color: var(--text);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      margin-bottom: 8px;
+      margin-left: 4px;
+      transition: background 0.15s ease;
+    }
+
+    .brand-mark-btn:hover {
+      background: var(--bg-hover);
+    }
+
+    .brand-monogram {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--text);
+      color: var(--bg);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 12px;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      align-items: flex-start;
+    }
+
+    .nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      padding: 11px 16px 11px 12px;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--text);
+      font-size: 18px;
+      font-weight: 400;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.15s ease;
+    }
+
+    .nav-btn:hover {
+      background: var(--bg-hover);
+    }
+
+    .nav-btn.active {
+      font-weight: 700;
+      color: var(--text);
+      background: transparent;
+    }
+
+    .nav-icon {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+    }
+
+    .nav-btn .icon-filled {
+      display: none;
+    }
+
+    .nav-btn.active .icon-outline {
+      display: none;
+    }
+
+    .nav-btn.active .icon-filled {
+      display: block;
+    }
+
+    .sidebar-cta {
+      margin-top: 14px;
+      padding: 11px 22px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--btn-solid-bg);
+      color: var(--btn-solid-text);
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
+      max-width: 204px;
+      transition: background 0.15s ease;
+    }
+
+    .sidebar-cta:hover {
+      background: var(--btn-solid-hover);
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 12px;
+    }
+
+    .theme-nav-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      padding: 10px 14px 10px 12px;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 15px;
+      font-weight: 500;
+      cursor: pointer;
+      width: fit-content;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .theme-nav-btn:hover {
+      background: var(--bg-hover);
+      color: var(--text);
+    }
+
+    .mini-account {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 999px;
+      border: 0;
+      background: transparent;
+      text-align: left;
+      cursor: pointer;
+      width: 100%;
+      transition: background 0.15s ease;
+    }
+
+    .mini-account:hover {
+      background: var(--bg-hover);
+    }
+
+    .mini-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--avatar-bg);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    .mini-account-info {
+      min-width: 0;
+      line-height: 1.25;
+    }
+
+    .mini-account-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mini-account-handle {
+      font-size: 13px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Coluna central (600px padrao X / Bluesky) */
+    .feed-column {
+      border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      min-width: 0;
+      background: var(--bg);
+    }
+
+    .mobile-topbar {
+      display: none;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--bg-translucent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .profile-banner {
+      height: 150px;
+      background: var(--banner-bg);
+      position: relative;
+    }
+
+    .profile-header {
+      padding: 0 16px 14px;
+      position: relative;
+    }
+
+    .profile-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-top: -45px;
+      margin-bottom: 10px;
+      gap: 12px;
+    }
+
+    .profile-avatar {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      background: var(--avatar-bg);
+      color: #ffffff;
+      border: 4px solid var(--bg);
+      display: grid;
+      place-items: center;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .profile-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-bottom: 4px;
+    }
+
+    .pill-btn {
+      padding: 7px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: transparent;
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .pill-btn:hover {
+      background: var(--bg-hover);
+    }
+
+    .pill-btn.solid {
+      background: var(--btn-solid-bg);
+      border-color: var(--btn-solid-bg);
+      color: var(--btn-solid-text);
+    }
+
+    .pill-btn.solid:hover {
+      background: var(--btn-solid-hover);
+      border-color: var(--btn-solid-hover);
+    }
+
+    .profile-name {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      line-height: 1.25;
+      color: var(--text);
+    }
+
+    .profile-handle {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-top: 1px;
+    }
+
+    .profile-bio {
+      margin: 10px 0 10px;
+      font-size: 15px;
+      line-height: 1.45;
+      color: var(--text);
+    }
+
+    .profile-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 14px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .profile-meta-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .profile-meta-icon {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .profile-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 10px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .profile-stats strong {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    /* Abas sticky estilo X / Bluesky */
+    .feed-tabs {
+      display: flex;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-translucent);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .tab-btn {
+      flex: 1;
+      border: 0;
+      background: transparent;
+      padding: 0 12px;
+      height: 48px;
+      font-weight: 500;
+      font-size: 15px;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .tab-btn:hover {
+      background: var(--bg-hover);
+      color: var(--text);
+    }
+
+    .tab-label {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      height: 100%;
+    }
+
+    .tab-btn.active {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .tab-btn.active .tab-label::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 3px;
+      border-radius: 3px 3px 0 0;
+      background: var(--accent);
+    }
+
+    /* Barra de filtro ativo */
+    .active-filter-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .active-filter-bar.visible {
+      display: flex;
+    }
+
+    .clear-filter-btn {
+      border: 0;
+      background: transparent;
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 2px 4px;
+    }
+
+    .clear-filter-btn:hover {
+      text-decoration: underline;
+    }
+
+    /* Postagens no feed */
+    .post-card {
+      padding: 12px 16px 8px;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.12s ease;
+    }
+
+    .post-card:hover {
+      background: var(--post-hover);
+    }
+
+    .post-pinned-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      padding-left: 34px;
+    }
+
+    .post-pinned-label svg {
+      width: 13px;
+      height: 13px;
+      flex-shrink: 0;
+    }
+
+    .post-grid {
+      display: grid;
+      grid-template-columns: 42px minmax(0, 1fr);
+      gap: 12px;
+    }
+
+    .post-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--avatar-bg);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .post-content {
+      min-width: 0;
+    }
+
+    .post-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 2px;
+    }
+
+    .post-author-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0 5px;
+      min-width: 0;
+      font-size: 15px;
+      line-height: 1.35;
+    }
+
+    .post-author {
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .post-handle,
+    .post-dot,
+    .post-date {
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    .post-demo-note {
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .post-title {
+      margin: 2px 0 6px;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--text);
+    }
+
+    .post-excerpt p,
+    .post-full p {
+      margin: 0 0 10px;
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--text);
+      white-space: pre-line;
+    }
+
+    .post-excerpt p:last-child,
+    .post-full p:last-child {
+      margin-bottom: 0;
+    }
+
+    .post-full {
+      display: none;
+      margin-top: 10px;
+    }
+
+    .post-card.is-expanded .post-full {
+      display: block;
+    }
+
+    .post-quote {
+      margin: 12px 0 4px;
+      padding: 10px 14px;
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--text-secondary);
+    }
+
+    .post-hashtags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 10px;
+      margin-top: 8px;
+      font-size: 14px;
+    }
+
+    .hashtag-link {
+      border: 0;
+      background: transparent;
+      padding: 0;
+      color: var(--accent);
+      font-size: 14px;
+      font-weight: 400;
+      cursor: pointer;
+    }
+
+    .hashtag-link:hover {
+      text-decoration: underline;
+    }
+
+    .hashtag-static {
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    /* Link "Mostrar mais" fiel ao X / Twitter */
+    .expand-row {
+      margin-top: 6px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .expand-link {
+      border: 0;
+      background: transparent;
+      padding: 2px 0;
+      color: var(--accent);
+      font-size: 14px;
+      font-weight: 400;
+      cursor: pointer;
+    }
+
+    .expand-link:hover {
+      text-decoration: underline;
+    }
+
+    .read-length {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Barra de acoes com icones minimalistas estilo X / Bluesky */
+    .post-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 8px;
+      margin-left: -8px;
+      max-width: 500px;
+    }
+
+    .post-actions-group {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .post-actions-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 400;
+      padding: 6px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .action-btn svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .action-btn:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .action-btn.like-btn:hover {
+      background: var(--like-soft);
+      color: var(--like-color);
+    }
+
+    .action-btn.like-btn.is-liked {
+      color: var(--like-color);
+    }
+
+    .action-btn.like-btn .icon-filled,
+    .action-btn.bookmark-btn .icon-filled {
+      display: none;
+    }
+
+    .action-btn.like-btn.is-liked .icon-outline,
+    .action-btn.bookmark-btn.is-read .icon-outline {
+      display: none;
+    }
+
+    .action-btn.like-btn.is-liked .icon-filled,
+    .action-btn.bookmark-btn.is-read .icon-filled {
+      display: block;
+    }
+
+    .action-btn.bookmark-btn.is-read {
+      color: var(--accent);
+    }
+
+    /* Paineis de abas Temas e Sobre */
+    .tab-panel {
+      display: none;
+      padding: 16px;
+    }
+
+    .tab-panel.visible {
+      display: block;
+    }
+
+    .panel-section {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .panel-section h2 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .panel-section p {
+      margin: 0 0 10px;
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .panel-section p:last-child {
+      margin-bottom: 0;
+    }
+
+    .panel-section ul {
+      margin: 8px 0 0;
+      padding-left: 18px;
+      color: var(--text-secondary);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .panel-section li {
+      margin-bottom: 6px;
+    }
+
+    /* Sidebar direita estilo Bluesky / X */
+    .sidebar-right {
+      position: sticky;
+      top: 0;
+      align-self: start;
+      padding: 12px 12px 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .search-box {
+      position: relative;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 10px 14px 10px 40px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: var(--bg-subtle);
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
+      background: var(--bg);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .side-card {
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .side-card-title {
+      margin: 0;
+      padding: 12px 16px 8px;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .topic-list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topic-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      border: 0;
+      background: transparent;
+      padding: 10px 16px;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.15s ease;
+    }
+
+    .topic-item:hover {
+      background: var(--bg-hover);
+    }
+
+    .topic-item-main {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .topic-item-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.3;
+    }
+
+    .topic-item-name {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text);
+      line-height: 1.35;
+    }
+
+    .topic-item.active .topic-item-name {
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .topic-count {
+      font-size: 12px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .side-card-body {
+      padding: 0 16px 14px;
+      margin: 0;
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .side-card-link {
+      display: block;
+      padding: 10px 16px 12px;
+      border: 0;
+      background: transparent;
+      color: var(--accent);
+      font-size: 14px;
+      font-weight: 400;
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+    }
+
+    .side-card-link:hover {
+      background: var(--bg-hover);
+    }
+
+    .side-footer-links {
+      padding: 0 4px;
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    .empty-state {
+      padding: 40px 24px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 14px;
+    }
+
+    /* Separador e sentinela do loop infinito */
+    .loop-divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+
+    .loop-divider::before,
+    .loop-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .loop-sentinel {
+      padding: 18px 16px 28px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 13px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .loop-more-btn {
+      border: 0;
+      background: transparent;
+      color: var(--accent);
+      padding: 4px 8px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .loop-more-btn:hover {
+      text-decoration: underline;
+    }
+
+    /* Modal de leitura focada */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 20, 25, 0.6);
+      z-index: 100;
+      padding: 24px 16px;
+      overflow-y: auto;
+      align-items: flex-start;
+      justify-content: center;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 640px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      margin: auto;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-meta {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .modal-body {
+      padding: 18px 20px 24px;
+    }
+
+    .modal-body h2 {
+      margin: 0 0 12px;
+      font-size: 19px;
+      line-height: 1.35;
+    }
+
+    .modal-body p {
+      margin: 0 0 14px;
+      font-size: 15px;
+      line-height: 1.68;
+      color: var(--text);
+    }
+
+    .close-btn {
+      border: 0;
+      background: transparent;
+      color: var(--text);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .close-btn:hover {
+      background: var(--bg-hover);
+    }
+
+    /* Toast discreto */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--accent);
+      color: #ffffff;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 150;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Responsividade */
+    @media (max-width: 1080px) {
+      .app-shell {
+        grid-template-columns: 220px minmax(0, 600px);
+      }
+      .sidebar-right {
+        display: none;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .app-shell {
+        grid-template-columns: 1fr;
+      }
+      .sidebar-left {
+        display: none;
+      }
+      .feed-column {
+        border-left: 0;
+        border-right: 0;
+      }
+      .mobile-topbar {
+        display: flex;
+      }
+      .feed-tabs {
+        top: 49px;
+      }
+      .post-actions-group {
+        gap: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Coluna esquerda: navegacao estilo X / Bluesky -->
+    <aside class="sidebar-left" aria-label="Navegação principal">
+      <button class="brand-mark-btn" id="brandHomeBtn" type="button" title="Voltar ao início">
+        <span class="brand-monogram">TS2</span>
+      </button>
+
+      <nav class="nav-list">
+        <button class="nav-btn active" data-nav="feed" type="button">
+          <svg class="nav-icon icon-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 10.5L12 3l9 7.5"></path>
+            <path d="M5 9.5V20h14V9.5"></path>
+          </svg>
+          <svg class="nav-icon icon-filled" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2.4L2.6 10.1a1 1 0 0 0 .64 1.77H5v8.13A1 1 0 0 0 6 21h4.5v-5.5h3V21H18a1 1 0 0 0 1-1v-8.13h1.76a1 1 0 0 0 .64-1.77L12 2.4z"></path>
+          </svg>
+          <span>Página Inicial</span>
+        </button>
+
+        <button class="nav-btn" data-nav="units" type="button">
+          <svg class="nav-icon icon-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M5 9h14M5 15h14M10 4L8 20M16 4l-2 16"></path>
+          </svg>
+          <svg class="nav-icon icon-filled" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round">
+            <path d="M5 9h14M5 15h14M10 4L8 20M16 4l-2 16"></path>
+          </svg>
+          <span>Temas</span>
+        </button>
+
+        <button class="nav-btn" data-nav="about" type="button">
+          <svg class="nav-icon icon-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M12 11v5"></path>
+            <circle cx="12" cy="8" r="0.6" fill="currentColor"></circle>
+          </svg>
+          <svg class="nav-icon icon-filled" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm1 15h-2v-6h2zm0-8h-2V7h2z"></path>
+          </svg>
+          <span>Sobre e IA</span>
+        </button>
+      </nav>
+
+      <button class="sidebar-cta" id="sidebarExpandBtn" type="button">Expandir todos</button>
+
+      <div class="sidebar-footer">
+        <button class="theme-nav-btn" id="themeToggle" type="button">
+          <svg class="nav-icon" id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>
+          </svg>
+          <span id="themeToggleLabel">Modo escuro</span>
+        </button>
+
+        <button class="mini-account" id="miniAccountBtn" type="button" title="Ir para o topo do perfil">
+          <div class="mini-avatar" aria-hidden="true">DG</div>
+          <div class="mini-account-info">
+            <div class="mini-account-name">Diego</div>
+            <div class="mini-account-handle">@diego.teoria2.portfolio</div>
+          </div>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Coluna central: perfil e feed -->
+    <main class="feed-column">
+      <div class="mobile-topbar">
+        <strong>Portfólio TS2</strong>
+        <button class="pill-btn" id="mobileThemeToggle" type="button">Escuro</button>
+      </div>
+
+      <header id="profileTop">
+        <div class="profile-banner" aria-hidden="true"></div>
+        <div class="profile-header">
+          <div class="profile-top-row">
+            <div class="profile-avatar" aria-hidden="true">DG</div>
+            <div class="profile-actions">
+              <button class="pill-btn" id="expandAllBtn" type="button">Expandir todos</button>
+              <button class="pill-btn solid" id="openAboutBtn" type="button">Sobre e IA</button>
+            </div>
+          </div>
+
+          <h1 class="profile-name">Diego</h1>
+          <div class="profile-handle">@diego.teoria2.portfolio</div>
+
+          <p class="profile-bio">
+            Portfólio final de Teoria Sociológica 2 em formato de feed de microblog expandido. Cada postagem reúne leituras, reflexões e impressões autorais sobre um tema da disciplina, com opção de expandir para leitura integral.
+          </p>
+
+          <div class="profile-meta">
+            <span class="profile-meta-item">
+              <svg class="profile-meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+              </svg>
+              Mestrado · Teoria Sociológica 2
+            </span>
+            <span class="profile-meta-item">
+              <svg class="profile-meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="9"></circle>
+                <path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path>
+              </svg>
+              GitHub Pages
+            </span>
+          </div>
+
+          <div class="profile-stats">
+            <span><strong id="postCountStat">0</strong> postagens</span>
+            <span><strong id="unitCountStat">0</strong> temas</span>
+            <span><strong id="readCounter">0</strong> salvos/lidos</span>
+          </div>
+        </div>
+      </header>
+
+      <div class="feed-tabs" role="tablist">
+        <button class="tab-btn active" data-tab="feed" role="tab" aria-selected="true" type="button">
+          <span class="tab-label">Postagens</span>
+        </button>
+        <button class="tab-btn" data-tab="units" role="tab" aria-selected="false" type="button">
+          <span class="tab-label">Temas</span>
+        </button>
+        <button class="tab-btn" data-tab="about" role="tab" aria-selected="false" type="button">
+          <span class="tab-label">Sobre e IA</span>
+        </button>
+      </div>
+
+      <div class="active-filter-bar" id="activeFilterBar">
+        <span id="activeFilterLabel"></span>
+        <button class="clear-filter-btn" id="clearFilterBtn" type="button">Limpar filtro</button>
+      </div>
+
+      <!-- Feed de postagens -->
+      <section id="feedSection" aria-label="Feed de postagens"></section>
+
+      <!-- Aba Temas -->
+      <section id="unitsSection" class="tab-panel" aria-label="Temas do portfólio">
+        <div class="side-card">
+          <h2 class="side-card-title">Temas da disciplina</h2>
+          <div class="topic-list" id="centerTopicList"></div>
+        </div>
+      </section>
+
+      <!-- Aba Sobre e Declaracao de uso de IA -->
+      <section id="aboutSection" class="tab-panel" aria-label="Sobre o portfólio e uso de IA">
+        <div class="panel-section">
+          <h2>Proposta do portfólio</h2>
+          <p>
+            Este portfólio adota o formato visual de uma página de microblog (inspirada no Twitter/X e no Bluesky), substituindo o formato de blog tradicional por um feed contínuo de textos autorais sobre os temas estudados em Teoria Sociológica 2.
+          </p>
+          <p>
+            Diferente das redes sociais convencionais, não há limite artificial de caracteres: cada postagem exibe uma abertura no feed e pode ser expandida diretamente para leitura completa.
+          </p>
+        </div>
+
+        <div class="panel-section">
+          <h2>Declaração de uso de inteligência artificial (rascunho provisório)</h2>
+          <p>
+            Para fins de transparência acadêmica, a construção deste portfólio separa claramente a camada técnica da camada autoral:
+          </p>
+          <ul>
+            <li><strong>Interface e código (HTML, CSS e JavaScript):</strong> elaborados com auxílio de inteligência artificial sob minha definição editorial e revisão.</li>
+            <li><strong>Textos das postagens (objeto da avaliação):</strong> redigidos integralmente por mim de forma manual e autoral, posteriormente transpostos para a interface exatamente como escritos.</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+
+    <!-- Coluna direita: busca, temas e transparencia -->
+    <aside class="sidebar-right" aria-label="Busca e filtros">
+      <div class="search-box">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="7"></circle>
+          <path d="M20 20l-3.5-3.5"></path>
+        </svg>
+        <input class="search-input" id="searchInput" type="search" placeholder="Buscar">
+      </div>
+
+      <div class="side-card">
+        <h2 class="side-card-title">Temas da disciplina</h2>
+        <div class="topic-list" id="sidebarTopicList"></div>
+      </div>
+
+      <div class="side-card">
+        <h2 class="side-card-title">Autoria e uso de IA</h2>
+        <p class="side-card-body">
+          A interface em HTML foi desenvolvida com auxílio de IA. Os textos das postagens do portfólio são escritos manualmente por mim e transpostos sem alteração de autoria.
+        </p>
+        <button class="side-card-link" id="sidebarAboutLink" type="button">Ler declaração completa</button>
+      </div>
+
+      <div class="side-footer-links">
+        Portfólio TS2 · Microblog estático · GitHub Pages
+      </div>
+    </aside>
+  </div>
+
+  <!-- Modal de modo leitura focada -->
+  <div class="modal-backdrop" id="readerModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <span class="modal-meta" id="modalUnitLabel">Modo leitura</span>
+        <button class="close-btn" id="closeModalBtn" type="button" aria-label="Fechar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M18 6L6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    // INICIO DOS DADOS GERADOS (ferramentas/atualizar tweets.py)
+    // Textos de Diego transpostos sem alteração a partir dos arquivos .md do Vault.
+    const UNITS = [
+      {
+        "name": "Unidade 1: Interacionismo Simbólico",
+        "sub": "Goffman"
+      },
+      {
+        "name": "Unidade 2: Norbert Elias",
+        "sub": "Norbert Elias"
+      },
+      {
+        "name": "Unidade 3: Pierre Bourdieu",
+        "sub": "Pierre Bourdieu"
+      },
+      {
+        "name": "4.1 Judith Butler",
+        "sub": "Unidade 4: Vários autores"
+      },
+      {
+        "name": "4.2 Aníbal Quijano",
+        "sub": "Unidade 4: Vários autores"
+      },
+      {
+        "name": "4.3 Frantz Fanon",
+        "sub": "Unidade 4: Vários autores"
+      },
+      {
+        "name": "4.4 Lélia Gonzalez",
+        "sub": "Unidade 4: Vários autores"
+      },
+      {
+        "name": "4.5 bell hooks",
+        "sub": "Unidade 4: Vários autores"
+      }
+    ];
+
+    const POSTS = [
+      {
+        "id": "apresentacao",
+        "pinned": true,
+        "unit": "Apresentação",
+        "unitTag": "#Apresentacao",
+        "format": "Sobre o portfólio",
+        "isDemo": false,
+        "date": "Fixado",
+        "title": null,
+        "preview": [
+          "Então, esse portfólio toma a forma que tem a partir de uma série de ideias e debates internos sobre como deveria conduzir esse trabalho. Apesar de já saber desde o início que gostaria de trabalhar com alguma mídia digital, de alguma forma, passei muito tempo antes de decidir o formato específico de como apresentar o portfólio."
+        ],
+        "full": [
+          "Um site foi a ideia inicial básica, mas um site \"genérico\" não acho que agregaria muito estilo ao portfólio e nem mesmo ao tom mais pessoal pensado para esse trabalho e que eu gostaria de manter. Então uma sequência quase lógica seria fazer em um formato de blog pessoal, e embora seja interessante acabei achando que seria uma mídia um pouco distante da minha experiência com o digital. Claro que bogs tiveram sua \"era de ouro\", mas hoje, com a exceção de algumas redes sociais voltadas específicamente para esse tipo de texto pessoal longo como o substack, eles não fazem muito parte da minha rotina.",
+          "Então me veio a idéia. O que faz parte da minha rotina, e é uma forma de expressão genuída e pessoal é o twitter, como bom twitteiro que sou (kkkkkk). Brincadeiras à parte, o twitter acaba sendo um espaço em que muitos usam para se expressar (ou reclamar, muitas vezes) de forma mais natural e sem aquela formalidade plástica de um site mais institucional, uma procução acadêmica, ou pior ainda, um post no Linkedin (kkkkk). Mas claro que também não gostaria de deixar esse elemento mais acadêmico completamente de lado, afinal esse portfolio serpa avaliado como um trabalho acadêmico, então não poderia apenas criar um perfil no próprio twitter, até pela limitação extremamente restrita de caracteres por tweet.",
+          "Com isso, pensei em fazer esse site imitado o estilo do twitter (e redes semalhantes de microblogging) mas customizada para contornar essas limitações, especialemte de caracteres.",
+          "Aqui vale também esclarecer algo importante, o uso de IA. A proprosta do trabalho é que o portfólio seja pessoal, e esse estilo que escolhi foi justamente para reforçar esse aspecto. Por isso mesmo, não usei IA para a escrita de nenhum dos tweets, de nenhuma forma. Eles foram escritos à mão a partir das minhas impressões sobre o texto e tema, como um bom twitteiro faz um tweet real inclusive kkkkk. Mas vale esclarecer que IA foi usada nesse projeto, mas exclusivamente para o desenvolvimento dessa interface customizada em HTML, com alguns ajustes estéticos guiados por mim. Talvez esse uso esteja até obvio, mas é importante declará-lo ainda assim, ainda mais para destacar onde foi e onde não foi usado IA."
+        ],
+        "quote": null
+      },
+      {
+        "id": "unidade-1-goffman",
+        "pinned": false,
+        "unit": "Unidade 1: Interacionismo Simbólico",
+        "unitTag": "#InteracionismoSimbolico",
+        "format": "Unidade 1 · Goffman",
+        "isDemo": false,
+        "date": "Unidade 1",
+        "title": null,
+        "preview": [
+          "Essa primeira leitura da obra do Goffman foi uma das que mais pude estudar com calma de todas as do semestre, especialmente por ser justamente a primeira leitura, no início do semestre, quando as outras obrigações do mestrado (e da vida) ainda não estão batendo muito forte na porta."
+        ],
+        "full": [
+          "Nesse sentido inclusive achei bom essa ser a primeira leitura pois foi, até onde me lembro, o meu primeiro contato mais aprofundado com a noção do interacionismo simbólico, um conceito que inclusive quase sempre me voltava a mente quando lia as muitas das outras obras ao longo da disciplina. Esse contato com Goffman também foi interessante também justamente nesse aspecto de estudar uma teoria em que eu não era tão familiar saindo da graduação, o que acaba sento um contraste já direto em relação ao conteúdo dessa disciplina com a de Teoria Sociológica 1 com os já muito familiares (e queridos), Weber, Marx e Durkheim.",
+          "Enfim, sair um pouco dessa noção de análise apenas macro para a sociologia para observarmos um pouco mais no micro das nossas prórpias interações (e apresentações) cotidianas foi algo que achei muito interessante, até porque mesmo nesse lugar é possível perceber, a partir de Goffman e de outras leituras da disciplina, que essas posições, ou melhor dizendo, papéis, que tomamos nessas interações também estão relacionados e são incluenciados pelo contexto macrosociológico, a partir de nossas identidades, posição em raça, classe e gênero, dentre outros aspectos.",
+          "Achei a leitura muito interessante inclusive na forma em que o autor se dispõe de forma bem dedicada a apresentar sua teoria usando a metáfora do teatro. Embora possa ser (e realmente é) uma crítica de que se limitar a explicações dentro dessa metáfora acaba simplificando ou mal representando algumas particularidades das relações e interações sociais reais, ao mesmo tempo acredito que o esforço de se manter dentro dessa metáfora \"até o fim\" pode acabar ajudando a compreender melhor alguns aspectos do que Goffman queria apresentar que talvez só puderam vir à tona por esse empenho dessa linha de explicação. Basicamente o que quero dizer é que o autor criou essa limitação, mas que acabou forçando ele também a ser mais criativo e meticuloso em suas explicações dentro da metáfora teatral, criatividade essa que talvez não existiria caso ele deixasse essa metáfora de lado tão cedo na obra."
+        ],
+        "quote": null
+      },
+      {
+        "id": "unidade-4-1-judith-butler",
+        "pinned": false,
+        "unit": "4.1 Judith Butler",
+        "unitTag": "#JudithButler",
+        "format": "Unidade 4.1 · Judith Butler",
+        "isDemo": false,
+        "date": "Unidade 4.1",
+        "title": null,
+        "preview": [
+          "A leitura dessa obra de Judith Butler me pegou um pouco de surpresa de forma positiva. A surpresa não foi porque não esperava que seria uma boa leitura, mas me surpreendi pois acabei saindo com uma compreensão bem mais clara do que já ouvi em alguns círculos atuais sobre críticas a um chamado \"pós-modernismo\" e muitas vezes atrelado, mas não exclusivamente, a um chamado \"identitarismo\"."
+        ],
+        "full": [
+          "Nesse sentido compartilho inclusive muito dos comentários que o colega Caio teve ao apresentar o seminário acerca desse artigo. Durante boa parte da minha graduação, tive contato com alguns colegas de outras áreas que não as ciências sociais, ou mesmo ciências humanas, mas que se interessavam muito por temas relacionados à nossa área especialmente por sua militância esquerdista, ou mais especificamente, marxista. Tive e ainda tenho diálogos interessantes com esses colegas, mas uma pergunta deles que retornava quase sempre que conversávamos era sobre o conteúdo das aulas no meu curso. O diálogo ia mais ou menos assim:",
+          "\"Deve ser interessante fazer Ciências Sociais\" o colega comentava. \"Mas fiquei sabendo que nesse curso vocês estudam muitos pós-modernos, e eles eu não suporto.\"",
+          "No qual eu sempre respondia confuso algo como: \"Cara acho que não... confesso que nem sei muito sobre esses pós modernos, no máximo talvez li um pouco de Baumann como leitura que nem era obrigatória no primeiro semestre, mas depois disso, acho que nem tive contato.\"",
+          "E o comentário ficava assim. Eu sempre fiquei muito confuso do que eram esses pós-modernos, e até me questionava se havia perdido algo sobre essa \"escola\" que sempre parecia tão fechada e definida na fala desses colegas.",
+          "Mas lendo esse artigo de Judith Butler, e também considerando os comentários do Caio no seminário sobre experiências semelhantes, finalmente pude desvendar essas interações sempre estranhas.",
+          "É uma pena, sinceramente, que um problema que Butler escreveu em 1998 sobre essa essencialização e estigmatização de uma porção (inclusive pouco homogênea) de obras de diferentes intelectuais por uma parte de militância que parece apenas apreciar obras que tratem dos mesmos jargões acadêmicos de matriz marxista reforçados a cada produção intelectual. Enfim, talvez seja um comentário um tanto ácido meu (kkkk) mas resume realmente minha impressão.",
+          "Além dessa questão do pós modernismo, também é extremamente interecante como ainda em 1998 Butler também trás argumentos claros contra as críticas a um suposto \"identitarismo\", que embora não sejam identificados exatamente a partir desse termo de cunho pejorativo muito presente em discussões atuais, inclusive dentro da própria esquerda, mas ainda estão presentes no texto. Sobre isso, considero a forma com que Butler trata essa questão como de muita elegância."
+        ],
+        "quote": null
+      },
+      {
+        "id": "unidade-4-3-frantz-fanon",
+        "pinned": false,
+        "unit": "4.3 Frantz Fanon",
+        "unitTag": "#FrantzFanon",
+        "format": "Unidade 4.3 · Frantz Fanon",
+        "isDemo": false,
+        "date": "Unidade 4.3",
+        "title": null,
+        "preview": [
+          "Confesso que meu primeiro contato, na disciplina, com essa obra de Frantz Fanon não foi a partir da leitura do texto, mas sim a partir da apresentação do seminário das colegas, o que, acho que foi inclusive algo positivo."
+        ],
+        "full": [
+          "O seminário do meu grupo, de Quijano, me manteve focado no estudo desse texto então não conseguir ler Fanon com antecedência, ainda mais considerando que, por questões extraordiárias, nosso seminário de Quijano e o das colegas com Fanon seria compartilhado no mesmo dia. No entanto, acho que unir acidentalmente a apresentação desses dois autores em um dia acabou fazendo muito sentido, isso porque ao assistir a apresentação das colegas percebi muitas relações mais ou menos sutis entre Quijano e Fanon. As colegas também fizeram um ótimo trabalho de motivar a leitura completa de pele negra máscaras brancas, o que fiz o mais cedo possível depois do dia do seminário."
+        ],
+        "quote": null
+      },
+      {
+        "id": "unidade-4-5-bell-hooks",
+        "pinned": false,
+        "unit": "4.5 bell hooks",
+        "unitTag": "#bellhooks",
+        "format": "Unidade 4.5 · bell hooks",
+        "isDemo": false,
+        "date": "Unidade 4.5",
+        "title": null,
+        "preview": [
+          "Na aula, no dia do seminário, achei curioso como a professora comenta que inclusive tenta manter com sua filha e família uma relação que permita o pedido de desculpas. Achei essa fala muito interessante especialmente em contraste ao meu núcleo familiar, algo que até levo para terapia (assim como Bell Hooks leva suas questões sobre amor para a terapia e coloca isso em sua obra). No meu núcleo familiar, apesar da possibilidade do pedido de desculpas ou perdão estar formalmente presente, digamos assim, na prática o pedido de desculpas é percebido como uma humilhação, na qual a parte em que as desculpas foram direcionadas acaba se posicionando (ou se reforçando) na posição de alguém que não erra/não errou no momento. Enfim, há varias nuances nessa questão específica da minha família que não cabem aqui, mas ainda assim achei interessante destacar isso nesse meu \"tweet\" pois foi algo que me chamou atenção no dia do seminário."
+        ],
+        "full": [
+          "Achei interessante como essa obra e especialmente as discussões em sala de aula durante o seminário trouxeram questões acerca do papel das masculinidades nessas relações de afeto e ddesafeto e, em um âmbito mais geral, nas relacões de gênero e na própria violência machista e manutenção dessas relações de poder."
+        ],
+        "quote": null
+      }
+    ];
+    // FIM DOS DADOS GERADOS
+
+    const MAX_LOOP_CYCLES = 20;
+
+    const state = {
+      activeTab: "feed",
+      selectedUnit: "Todos",
+      searchQuery: "",
+      expandedInstances: new Set(),
+      readIds: new Set(),
+      likedIds: new Set(),
+      allExpanded: false,
+      loopCyclesLoaded: 1
+    };
+
+    let loopObserver = null;
+
+    const els = {
+      feedSection: document.getElementById("feedSection"),
+      unitsSection: document.getElementById("unitsSection"),
+      aboutSection: document.getElementById("aboutSection"),
+      sidebarTopicList: document.getElementById("sidebarTopicList"),
+      centerTopicList: document.getElementById("centerTopicList"),
+      searchInput: document.getElementById("searchInput"),
+      activeFilterBar: document.getElementById("activeFilterBar"),
+      activeFilterLabel: document.getElementById("activeFilterLabel"),
+      clearFilterBtn: document.getElementById("clearFilterBtn"),
+      postCountStat: document.getElementById("postCountStat"),
+      unitCountStat: document.getElementById("unitCountStat"),
+      readCounter: document.getElementById("readCounter"),
+      themeToggle: document.getElementById("themeToggle"),
+      themeToggleLabel: document.getElementById("themeToggleLabel"),
+      themeIcon: document.getElementById("themeIcon"),
+      mobileThemeToggle: document.getElementById("mobileThemeToggle"),
+      expandAllBtn: document.getElementById("expandAllBtn"),
+      sidebarExpandBtn: document.getElementById("sidebarExpandBtn"),
+      openAboutBtn: document.getElementById("openAboutBtn"),
+      sidebarAboutLink: document.getElementById("sidebarAboutLink"),
+      brandHomeBtn: document.getElementById("brandHomeBtn"),
+      miniAccountBtn: document.getElementById("miniAccountBtn"),
+      readerModal: document.getElementById("readerModal"),
+      modalUnitLabel: document.getElementById("modalUnitLabel"),
+      modalBody: document.getElementById("modalBody"),
+      closeModalBtn: document.getElementById("closeModalBtn"),
+      toast: document.getElementById("toast")
+    };
+
+    function safeGetStorage(key) {
+      try {
+        return localStorage.getItem(key);
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function safeSetStorage(key, value) {
+      try {
+        localStorage.setItem(key, value);
+      } catch (e) {
+        // Ignora silenciosamente se o navegador restringir localStorage em file://
+      }
+    }
+
+    function showToast(message) {
+      els.toast.textContent = message;
+      els.toast.classList.add("show");
+      clearTimeout(showToast.timer);
+      showToast.timer = setTimeout(() => {
+        els.toast.classList.remove("show");
+      }, 2200);
+    }
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute("data-theme", theme);
+      const isDark = theme === "dark";
+      els.themeToggleLabel.textContent = isDark ? "Modo claro" : "Modo escuro";
+      els.mobileThemeToggle.textContent = isDark ? "Claro" : "Escuro";
+      els.themeIcon.innerHTML = isDark
+        ? '<circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>'
+        : '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path>';
+      safeSetStorage("portfolio_ts2_theme", theme);
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute("data-theme") || "light";
+      applyTheme(current === "dark" ? "light" : "dark");
+    }
+
+    function loadStoredSet(key, targetSet) {
+      const saved = safeGetStorage(key);
+      if (saved) {
+        try {
+          JSON.parse(saved).forEach((id) => targetSet.add(id));
+        } catch (e) {
+          // Ignora valor invalido
+        }
+      }
+    }
+
+    function saveStoredSet(key, sourceSet) {
+      safeSetStorage(key, JSON.stringify(Array.from(sourceSet)));
+    }
+
+    function updateCounters() {
+      els.postCountStat.textContent = String(POSTS.length);
+      els.unitCountStat.textContent = String(UNITS.length);
+      els.readCounter.textContent = String(state.readIds.size);
+    }
+
+    function getTopics() {
+      const count = (name) => POSTS.filter((post) => post.unit === name).length;
+      const topics = [["Todos", POSTS.length, "Feed contínuo"]];
+      UNITS.forEach((unit) => topics.push([unit.name, count(unit.name), unit.sub]));
+      return topics;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function renderTopicLists() {
+      const topics = getTopics();
+      const buildMarkup = () =>
+        topics
+          .map(([unit, count, subLabelRaw]) => {
+            const activeClass = state.selectedUnit === unit ? " active" : "";
+            const subLabel = escapeHtml(subLabelRaw);
+            const countLabel = count === 0 ? "Em breve" : count === 1 ? "1 post" : `${count} posts`;
+            return `<button class="topic-item${activeClass}" data-unit="${escapeHtml(unit)}" type="button">
+              <span class="topic-item-main">
+                <span class="topic-item-sub">${subLabel}</span>
+                <span class="topic-item-name">${escapeHtml(unit)}</span>
+              </span>
+              <span class="topic-count">${countLabel}</span>
+            </button>`;
+          })
+          .join("");
+
+      els.sidebarTopicList.innerHTML = buildMarkup();
+      els.centerTopicList.innerHTML = buildMarkup();
+    }
+
+    function getFilteredPosts() {
+      const q = state.searchQuery.trim().toLowerCase();
+      return POSTS.filter((post) => {
+        const matchesUnit = state.selectedUnit === "Todos" || post.unit === state.selectedUnit;
+        if (!matchesUnit) return false;
+        if (!q) return true;
+        const haystack = [
+          post.title || "",
+          post.unit,
+          post.unitTag,
+          post.format,
+          ...post.preview,
+          ...post.full,
+          post.quote || ""
+        ]
+          .join(" ")
+          .toLowerCase();
+        return haystack.includes(q);
+      });
+    }
+
+    function updateFilterBar() {
+      const filters = [];
+      if (state.selectedUnit !== "Todos") {
+        filters.push(`Tema: ${state.selectedUnit}`);
+      }
+      if (state.searchQuery.trim()) {
+        filters.push(`Busca: "${state.searchQuery.trim()}"`);
+      }
+
+      if (filters.length > 0 && state.activeTab === "feed") {
+        els.activeFilterLabel.textContent = filters.join(" · ");
+        els.activeFilterBar.classList.add("visible");
+      } else {
+        els.activeFilterBar.classList.remove("visible");
+      }
+    }
+
+    function isInfiniteLoopEnabled() {
+      return (
+        state.activeTab === "feed" &&
+        state.selectedUnit === "Todos" &&
+        state.searchQuery.trim() === ""
+      );
+    }
+
+    function buildPostCardMarkup(post, cycleIndex) {
+      const instanceId = `c${cycleIndex}-${post.id}`;
+      const isExpanded = state.allExpanded || state.expandedInstances.has(instanceId);
+      const isRead = state.readIds.has(post.id);
+      const isLiked = state.likedIds.has(post.id);
+      const totalParagraphs = post.preview.length + post.full.length;
+      const anchorAttr = cycleIndex === 0 ? ` id="${escapeHtml(post.id)}"` : "";
+
+      return `
+        <article class="post-card${isExpanded ? " is-expanded" : ""}"${anchorAttr} data-instance-id="${escapeHtml(instanceId)}" data-post-id="${escapeHtml(post.id)}">
+          ${
+            post.pinned && cycleIndex === 0
+              ? `<div class="post-pinned-label">
+                  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M16 3H8v2h1v5l-2 2v2h4v6l1 1 1-1v-6h4v-2l-2-2V5h1V3z"></path>
+                  </svg>
+                  Fixado
+                </div>`
+              : ""
+          }
+          <div class="post-grid">
+            <div class="post-avatar" aria-hidden="true">DG</div>
+            <div class="post-content">
+              <div class="post-header">
+                <div class="post-author-line">
+                  <span class="post-author">Diego</span>
+                  <span class="post-handle">@diego.teoria2.portfolio</span>
+                  <span class="post-dot">·</span>
+                  <span class="post-date">${escapeHtml(post.date)}</span>
+                </div>
+                ${post.isDemo ? `<span class="post-demo-note">Exemplo</span>` : ""}
+              </div>
+
+              ${post.title ? `<h2 class="post-title">${escapeHtml(post.title)}</h2>` : ""}
+
+              <div class="post-excerpt">
+                ${post.preview.map((p) => `<p>${escapeHtml(p)}</p>`).join("")}
+              </div>
+
+              <div class="post-full" aria-hidden="${!isExpanded}">
+                ${post.full.map((p) => `<p>${escapeHtml(p)}</p>`).join("")}
+                ${
+                  post.quote
+                    ? `<blockquote class="post-quote">${escapeHtml(post.quote)}</blockquote>`
+                    : ""
+                }
+              </div>
+
+              <div class="post-hashtags">
+                <button class="hashtag-link" data-unit="${escapeHtml(post.unit)}" type="button">${escapeHtml(post.unitTag)}</button>
+                <span class="hashtag-static">· ${escapeHtml(post.format)}</span>
+              </div>
+
+              <div class="expand-row">
+                <button class="expand-link" data-action="toggle-expand" data-instance-id="${escapeHtml(instanceId)}" data-id="${escapeHtml(post.id)}" aria-expanded="${isExpanded}" type="button">
+                  ${isExpanded ? "Mostrar menos" : "Mostrar mais"}
+                </button>
+                <span class="read-length">· ${totalParagraphs} parágrafos</span>
+              </div>
+
+              <div class="post-actions">
+                <div class="post-actions-group">
+                  <button class="action-btn like-btn${isLiked ? " is-liked" : ""}" data-action="toggle-like" data-id="${escapeHtml(post.id)}" type="button" aria-label="Curtir" title="Curtir (simulação local)">
+                    <svg class="icon-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                    </svg>
+                    <svg class="icon-filled" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                    </svg>
+                    <span class="like-count">${isLiked ? "1" : ""}</span>
+                  </button>
+
+                  <button class="action-btn" data-action="open-reader" data-id="${escapeHtml(post.id)}" type="button" aria-label="Abrir modo leitura" title="Modo leitura focada">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"></path>
+                      <path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"></path>
+                    </svg>
+                    <span>Leitura</span>
+                  </button>
+                </div>
+
+                <div class="post-actions-right">
+                  <button class="action-btn bookmark-btn${isRead ? " is-read" : ""}" data-action="toggle-read" data-id="${escapeHtml(post.id)}" type="button" aria-label="${isRead ? "Remover dos salvos/lidos" : "Salvar como lido"}" title="${isRead ? "Marcado como lido" : "Salvar / marcar como lido"}">
+                    <svg class="icon-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                    <svg class="icon-filled" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path>
+                    </svg>
+                  </button>
+
+                  <button class="action-btn" data-action="copy-link" data-id="${escapeHtml(post.id)}" type="button" aria-label="Copiar link" title="Copiar link da postagem">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"></path>
+                      <polyline points="16 6 12 2 8 6"></polyline>
+                      <line x1="12" y1="2" x2="12" y2="15"></line>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function teardownLoopObserver() {
+      if (loopObserver) {
+        loopObserver.disconnect();
+        loopObserver = null;
+      }
+    }
+
+    function appendNextLoopCycle() {
+      if (!isInfiniteLoopEnabled()) return;
+      if (state.loopCyclesLoaded >= MAX_LOOP_CYCLES) return;
+
+      const sentinel = document.getElementById("loopSentinel");
+      if (!sentinel) return;
+
+      const cycleIndex = state.loopCyclesLoaded;
+      state.loopCyclesLoaded += 1;
+
+      const loopablePosts = POSTS.filter((post) => !post.pinned);
+      const dividerMarkup = `
+        <div class="loop-divider" role="separator">
+          Ciclo ${cycleIndex + 1} do feed · rolagem contínua
+        </div>
+      `;
+      const cardsMarkup = loopablePosts
+        .map((post) => buildPostCardMarkup(post, cycleIndex))
+        .join("");
+
+      sentinel.insertAdjacentHTML("beforebegin", dividerMarkup + cardsMarkup);
+
+      if (state.loopCyclesLoaded >= MAX_LOOP_CYCLES) {
+        sentinel.innerHTML = `<span>Limite de segurança do loop atingido. Recarregue ou use os filtros para navegar.</span>`;
+        teardownLoopObserver();
+      }
+    }
+
+    function setupLoopObserver() {
+      teardownLoopObserver();
+      if (!isInfiniteLoopEnabled()) return;
+      if (state.loopCyclesLoaded >= MAX_LOOP_CYCLES) return;
+
+      const sentinel = document.getElementById("loopSentinel");
+      if (!sentinel || typeof IntersectionObserver === "undefined") return;
+
+      loopObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              appendNextLoopCycle();
+            }
+          });
+        },
+        { rootMargin: "260px 0px" }
+      );
+      loopObserver.observe(sentinel);
+    }
+
+    function renderFeed() {
+      const posts = getFilteredPosts();
+      updateFilterBar();
+      teardownLoopObserver();
+      state.loopCyclesLoaded = 1;
+
+      if (posts.length === 0) {
+        els.feedSection.innerHTML = `
+          <div class="empty-state">
+            ${state.selectedUnit !== "Todos" && !state.searchQuery.trim() ? "Ainda não há postagem nesta unidade." : "Nenhuma postagem encontrada com o filtro atual. Limpe a busca ou escolha outro tema."}
+          </div>
+        `;
+        return;
+      }
+
+      const initialMarkup = posts.map((post) => buildPostCardMarkup(post, 0)).join("");
+      const sentinelMarkup = isInfiniteLoopEnabled()
+        ? `
+          <div class="loop-sentinel" id="loopSentinel">
+            <span>Rolagem contínua ativa no feed</span>
+            <button class="loop-more-btn" data-action="load-more-loop" type="button">Carregar próximo ciclo</button>
+          </div>
+        `
+        : "";
+
+      els.feedSection.innerHTML = initialMarkup + sentinelMarkup;
+      setupLoopObserver();
+    }
+
+    function syncExpandAllButtons() {
+      const label = state.allExpanded ? "Recolher todos" : "Expandir todos";
+      els.expandAllBtn.textContent = label;
+      els.sidebarExpandBtn.textContent = label;
+    }
+
+    function syncReadButtonsInDom(postId) {
+      const isRead = state.readIds.has(postId);
+      document
+        .querySelectorAll(`[data-action="toggle-read"][data-id="${CSS.escape(postId)}"]`)
+        .forEach((btn) => {
+          btn.classList.toggle("is-read", isRead);
+          btn.setAttribute("aria-label", isRead ? "Remover dos salvos/lidos" : "Salvar como lido");
+          btn.setAttribute("title", isRead ? "Marcado como lido" : "Salvar / marcar como lido");
+        });
+    }
+
+    function syncLikeButtonsInDom(postId) {
+      const isLiked = state.likedIds.has(postId);
+      document
+        .querySelectorAll(`[data-action="toggle-like"][data-id="${CSS.escape(postId)}"]`)
+        .forEach((btn) => {
+          btn.classList.toggle("is-liked", isLiked);
+          const countEl = btn.querySelector(".like-count");
+          if (countEl) countEl.textContent = isLiked ? "1" : "";
+        });
+    }
+
+    function toggleCardExpandedInDom(instanceId) {
+      const card = document.querySelector(`[data-instance-id="${CSS.escape(instanceId)}"]`);
+      if (!card) return;
+      const shouldExpand = !card.classList.contains("is-expanded");
+      if (shouldExpand) {
+        state.expandedInstances.add(instanceId);
+      } else {
+        state.expandedInstances.delete(instanceId);
+        state.allExpanded = false;
+        syncExpandAllButtons();
+      }
+      card.classList.toggle("is-expanded", shouldExpand);
+      const fullEl = card.querySelector(".post-full");
+      if (fullEl) fullEl.setAttribute("aria-hidden", String(!shouldExpand));
+      const expandBtn = card.querySelector(`[data-action="toggle-expand"]`);
+      if (expandBtn) {
+        expandBtn.setAttribute("aria-expanded", String(shouldExpand));
+        expandBtn.textContent = shouldExpand ? "Mostrar menos" : "Mostrar mais";
+      }
+    }
+
+    function toggleExpandAll() {
+      state.allExpanded = !state.allExpanded;
+      if (!state.allExpanded) {
+        state.expandedInstances.clear();
+      }
+      syncExpandAllButtons();
+      switchTab("feed");
+      document.querySelectorAll(".post-card").forEach((card) => {
+        const inst = card.dataset.instanceId;
+        if (state.allExpanded) {
+          state.expandedInstances.add(inst);
+        }
+        card.classList.toggle("is-expanded", state.allExpanded);
+        const fullEl = card.querySelector(".post-full");
+        if (fullEl) fullEl.setAttribute("aria-hidden", String(!state.allExpanded));
+        const btn = card.querySelector(`[data-action="toggle-expand"]`);
+        if (btn) {
+          btn.setAttribute("aria-expanded", String(state.allExpanded));
+          btn.textContent = state.allExpanded ? "Mostrar menos" : "Mostrar mais";
+        }
+      });
+    }
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        const active = btn.dataset.tab === tab;
+        btn.classList.toggle("active", active);
+        btn.setAttribute("aria-selected", String(active));
+      });
+
+      document.querySelectorAll(".nav-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.nav === tab);
+      });
+
+      els.feedSection.style.display = tab === "feed" ? "block" : "none";
+      els.unitsSection.classList.toggle("visible", tab === "units");
+      els.aboutSection.classList.toggle("visible", tab === "about");
+      updateFilterBar();
+    }
+
+    function openReaderModal(postId) {
+      const post = POSTS.find((p) => p.id === postId);
+      if (!post) return;
+
+      els.modalUnitLabel.textContent = `${post.unit} · ${post.format}`;
+      els.modalBody.innerHTML = `
+        <h2 id="modalTitle">${escapeHtml(post.title || post.format)}</h2>
+        ${post.preview.map((p) => `<p>${escapeHtml(p)}</p>`).join("")}
+        ${post.full.map((p) => `<p>${escapeHtml(p)}</p>`).join("")}
+        ${post.quote ? `<blockquote class="post-quote">${escapeHtml(post.quote)}</blockquote>` : ""}
+      `;
+      els.readerModal.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeReaderModal() {
+      els.readerModal.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    function copyPostLink(postId) {
+      const url = `${window.location.href.split("#")[0]}#${postId}`;
+      window.history.replaceState(null, "", `#${postId}`);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard
+          .writeText(url)
+          .then(() => showToast("Link copiado"))
+          .catch(() => showToast("Âncora da postagem atualizada"));
+      } else {
+        showToast("Âncora da postagem atualizada");
+      }
+    }
+
+    // Eventos delegados
+    document.addEventListener("click", (event) => {
+      const navBtn = event.target.closest("[data-nav]");
+      if (navBtn) {
+        switchTab(navBtn.dataset.nav);
+        return;
+      }
+
+      const tabBtn = event.target.closest("[data-tab]");
+      if (tabBtn) {
+        switchTab(tabBtn.dataset.tab);
+        return;
+      }
+
+      const unitBtn = event.target.closest("[data-unit]");
+      if (unitBtn) {
+        state.selectedUnit = unitBtn.dataset.unit;
+        renderTopicLists();
+        switchTab("feed");
+        renderFeed();
+        return;
+      }
+
+      const actionBtn = event.target.closest("[data-action]");
+      if (actionBtn) {
+        const { action, id, instanceId } = actionBtn.dataset;
+        if (action === "toggle-expand") {
+          toggleCardExpandedInDom(instanceId);
+        } else if (action === "open-reader") {
+          openReaderModal(id);
+        } else if (action === "copy-link") {
+          copyPostLink(id);
+        } else if (action === "toggle-read") {
+          if (state.readIds.has(id)) {
+            state.readIds.delete(id);
+          } else {
+            state.readIds.add(id);
+            showToast("Salvo como lido");
+          }
+          saveStoredSet("portfolio_ts2_read", state.readIds);
+          updateCounters();
+          syncReadButtonsInDom(id);
+        } else if (action === "toggle-like") {
+          if (state.likedIds.has(id)) {
+            state.likedIds.delete(id);
+          } else {
+            state.likedIds.add(id);
+          }
+          saveStoredSet("portfolio_ts2_likes", state.likedIds);
+          syncLikeButtonsInDom(id);
+        } else if (action === "load-more-loop") {
+          appendNextLoopCycle();
+        }
+      }
+    });
+
+    els.searchInput.addEventListener("input", (event) => {
+      state.searchQuery = event.target.value;
+      if (state.activeTab !== "feed") {
+        switchTab("feed");
+      }
+      renderFeed();
+    });
+
+    els.clearFilterBtn.addEventListener("click", () => {
+      state.selectedUnit = "Todos";
+      state.searchQuery = "";
+      els.searchInput.value = "";
+      renderTopicLists();
+      renderFeed();
+    });
+
+    els.expandAllBtn.addEventListener("click", toggleExpandAll);
+    els.sidebarExpandBtn.addEventListener("click", toggleExpandAll);
+
+    els.openAboutBtn.addEventListener("click", () => switchTab("about"));
+    els.sidebarAboutLink.addEventListener("click", () => switchTab("about"));
+
+    els.brandHomeBtn.addEventListener("click", () => {
+      switchTab("feed");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    els.miniAccountBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    els.themeToggle.addEventListener("click", toggleTheme);
+    els.mobileThemeToggle.addEventListener("click", toggleTheme);
+    els.closeModalBtn.addEventListener("click", closeReaderModal);
+
+    els.readerModal.addEventListener("click", (event) => {
+      if (event.target === els.readerModal) {
+        closeReaderModal();
+      }
+    });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && els.readerModal.classList.contains("open")) {
+        closeReaderModal();
+      }
+    });
+
+    // Inicializacao
+    const savedTheme = safeGetStorage("portfolio_ts2_theme") || "light";
+    applyTheme(savedTheme);
+    loadStoredSet("portfolio_ts2_read", state.readIds);
+    loadStoredSet("portfolio_ts2_likes", state.likedIds);
+    updateCounters();
+    renderTopicLists();
+
+    const initialHash = window.location.hash.replace("#", "");
+    if (initialHash && POSTS.some((p) => p.id === initialHash)) {
+      state.expandedInstances.add(`c0-${initialHash}`);
+    }
+
+    renderFeed();
+  </script>
+</body>
+</html>
