@@ -269,6 +269,16 @@
       flex-shrink: 0;
     }
 
+    .mini-avatar img,
+    .profile-avatar img,
+    .post-avatar img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+    }
+
     .mini-account-info {
       min-width: 0;
       line-height: 1.25;
@@ -1229,7 +1239,7 @@
         </button>
 
         <button class="mini-account" id="miniAccountBtn" type="button" title="Ir para o topo do perfil">
-          <div class="mini-avatar" aria-hidden="true">DG</div>
+          <div class="mini-avatar"><img src="imagens/foto-perfil.jpg" alt="Foto de perfil de Diego Goulart" /></div>
           <div class="mini-account-info">
             <div class="mini-account-name">Diego</div>
             <div class="mini-account-handle">@diego.teoria2.portfolio</div>
@@ -1249,7 +1259,7 @@
         <div class="profile-banner" aria-hidden="true"></div>
         <div class="profile-header">
           <div class="profile-top-row">
-            <div class="profile-avatar" aria-hidden="true">DG</div>
+            <div class="profile-avatar"><img src="imagens/foto-perfil.jpg" alt="Foto de perfil de Diego Goulart" /></div>
             <div class="profile-actions">
               <button class="pill-btn" id="expandAllBtn" type="button">Expandir todos</button>
               <button class="pill-btn solid" id="openAboutBtn" type="button">Sobre e IA</button>
@@ -1785,7 +1795,7 @@
               : ""
           }
           <div class="post-grid">
-            <div class="post-avatar" aria-hidden="true">DG</div>
+            <div class="post-avatar"><img src="imagens/foto-perfil.jpg" alt="Foto de perfil de Diego Goulart" /></div>
             <div class="post-content">
               <div class="post-header">
                 <div class="post-author-line">
